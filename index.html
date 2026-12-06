@@ -1,170 +1,32 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="NovaTech accompagne les entreprises avec des solutions numériques, cloud, cybersécurité, data et développement sur mesure." />
-  <title>NovaTech | ESN & Solutions numériques</title>
-  <style>
-    :root {
-      --bg: #07111f;
-      --surface: #0e1b2d;
-      --surface-2: #13243a;
-      --text: #f7fbff;
-      --muted: #9fb0c5;
-      --primary: #5eead4;
-      --primary-2: #38bdf8;
-      --line: rgba(255,255,255,.09);
-      --shadow: 0 24px 70px rgba(0,0,0,.32);
-      --radius: 22px;
-      --max: 1160px;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      color: var(--text);
-      background:
-        radial-gradient(circle at 85% 10%, rgba(56,189,248,.14), transparent 28%),
-        radial-gradient(circle at 15% 30%, rgba(94,234,212,.10), transparent 24%),
-        var(--bg);
-      line-height: 1.65;
-    }
-    a { color: inherit; text-decoration: none; }
-    button, input, textarea { font: inherit; }
-    .container { width: min(calc(100% - 40px), var(--max)); margin-inline: auto; }
-    .nav {
-      position: sticky; top: 0; z-index: 20;
-      backdrop-filter: blur(18px);
-      background: rgba(7,17,31,.72);
-      border-bottom: 1px solid var(--line);
-    }
-    .nav-inner { height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-    .brand { display: flex; align-items: center; gap: 11px; font-size: 1.14rem; font-weight: 800; letter-spacing: -.03em; }
-    .brand-mark { width: 36px; aspect-ratio: 1; border-radius: 12px; background: linear-gradient(135deg,var(--primary),var(--primary-2)); box-shadow: 0 10px 24px rgba(56,189,248,.25); position: relative; }
-    .brand-mark::after { content: ""; position: absolute; inset: 9px; border: 2px solid #07111f; border-radius: 6px; }
-    .links { display: flex; align-items: center; gap: 28px; color: var(--muted); font-size: .94rem; }
-    .links a:hover { color: var(--text); }
-    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 21px; border-radius: 14px; border: 1px solid transparent; font-weight: 750; cursor: pointer; transition: .2s ease; }
-    .button:hover { transform: translateY(-2px); }
-    .button-primary { background: linear-gradient(135deg,var(--primary),var(--primary-2)); color: #042034; box-shadow: 0 14px 32px rgba(56,189,248,.20); }
-    .button-ghost { border-color: var(--line); background: rgba(255,255,255,.035); color: var(--text); }
-    .menu { display: none; border: 0; color: var(--text); background: transparent; font-size: 1.55rem; cursor: pointer; }
-    .hero { padding: 104px 0 82px; overflow: hidden; }
-    .hero-grid { display: grid; grid-template-columns: 1.12fr .88fr; align-items: center; gap: 70px; }
-    .eyebrow { display: inline-flex; align-items: center; gap: 9px; padding: 7px 12px; border: 1px solid rgba(94,234,212,.26); color: var(--primary); background: rgba(94,234,212,.07); border-radius: 999px; font-size: .82rem; font-weight: 750; text-transform: uppercase; letter-spacing: .08em; }
-    .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 14px currentColor; }
-    h1 { margin: 26px 0 22px; max-width: 760px; font-size: clamp(2.8rem, 6vw, 5.2rem); line-height: .98; letter-spacing: -.065em; }
-    .gradient { color: transparent; background: linear-gradient(90deg,var(--primary),var(--primary-2)); background-clip: text; -webkit-background-clip: text; }
-    .lead { max-width: 650px; margin: 0; color: var(--muted); font-size: clamp(1.05rem,2vw,1.22rem); }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 34px; }
-    .hero-meta { display: flex; gap: 30px; margin-top: 38px; color: var(--muted); font-size: .9rem; }
-    .hero-meta strong { color: var(--text); display: block; font-size: 1.08rem; }
-    .visual { position: relative; min-height: 470px; }
-    .glow { position: absolute; width: 320px; height: 320px; inset: 14% 10% auto auto; border-radius: 50%; background: linear-gradient(130deg,var(--primary),var(--primary-2)); filter: blur(75px); opacity: .16; }
-    .dashboard { position: absolute; inset: 35px 0 25px 15px; padding: 22px; border: 1px solid var(--line); border-radius: 28px; background: linear-gradient(145deg,rgba(19,36,58,.92),rgba(8,20,35,.90)); box-shadow: var(--shadow); transform: perspective(1000px) rotateY(-7deg) rotateX(3deg); }
-    .window-bar { display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: .78rem; }
-    .circles { display: flex; gap: 6px; }.circles i { width: 8px; height: 8px; border-radius: 50%; background: #35506d; }
-    .metric { margin-top: 28px; display: grid; grid-template-columns: repeat(2,1fr); gap: 13px; }
-    .mini-card { padding: 18px; border-radius: 17px; background: rgba(255,255,255,.04); border: 1px solid var(--line); }
-    .mini-card span { color: var(--muted); font-size: .8rem; }.mini-card strong { display: block; margin-top: 4px; font-size: 1.45rem; }
-    .chart { height: 174px; margin-top: 13px; padding: 20px; display: flex; align-items: flex-end; gap: 10px; border: 1px solid var(--line); border-radius: 18px; background: rgba(255,255,255,.025); }
-    .bar { flex: 1; min-width: 10px; border-radius: 7px 7px 2px 2px; background: linear-gradient(var(--primary-2),var(--primary)); opacity: .82; animation: rise 1s both; }
-    @keyframes rise { from { height: 0; } }
-    section { padding: 88px 0; }
-    .section-head { max-width: 680px; margin-bottom: 43px; }
-    .section-head h2 { margin: 12px 0; font-size: clamp(2rem,4vw,3.2rem); line-height: 1.05; letter-spacing: -.045em; }
-    .section-head p { color: var(--muted); margin: 0; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
-    .card { padding: 28px; border: 1px solid var(--line); background: rgba(255,255,255,.035); border-radius: var(--radius); transition: .25s ease; }
-    .card:hover { transform: translateY(-5px); border-color: rgba(94,234,212,.24); background: rgba(255,255,255,.052); }
-    .icon { width: 48px; height: 48px; display: grid; place-items: center; margin-bottom: 23px; border-radius: 14px; background: linear-gradient(135deg,rgba(94,234,212,.16),rgba(56,189,248,.16)); color: var(--primary); font-size: 1.4rem; }
-    .card h3 { margin: 0 0 8px; font-size: 1.14rem; }.card p { margin: 0; color: var(--muted); font-size: .94rem; }
-    .about { display: grid; grid-template-columns: .9fr 1.1fr; gap: 68px; align-items: center; }
-    .about-card { min-height: 380px; border: 1px solid var(--line); border-radius: 28px; background: linear-gradient(140deg,rgba(94,234,212,.10),rgba(56,189,248,.04)); padding: 34px; position: relative; overflow: hidden; }
-    .about-card::before { content:""; position:absolute; width: 220px; height:220px; right:-70px; top:-70px; border: 1px solid rgba(94,234,212,.20); border-radius:50%; box-shadow: 0 0 0 38px rgba(94,234,212,.04),0 0 0 76px rgba(56,189,248,.025); }
-    .big-number { font-size: 5rem; font-weight: 900; letter-spacing: -.08em; line-height: 1; color: var(--primary); }
-    .check-list { display: grid; gap: 16px; margin: 27px 0 0; padding: 0; list-style: none; }
-    .check-list li { display: flex; gap: 13px; color: var(--muted); }.check { color: var(--primary); font-weight: 900; }
-    .cta { padding: 56px; display: flex; align-items: center; justify-content: space-between; gap: 30px; border: 1px solid rgba(94,234,212,.22); border-radius: 30px; background: linear-gradient(120deg,rgba(94,234,212,.11),rgba(56,189,248,.08)); }
-    .cta h2 { margin: 0 0 8px; font-size: clamp(1.8rem,4vw,3rem); letter-spacing: -.045em; }.cta p { margin: 0; color: var(--muted); }
-    footer { border-top: 1px solid var(--line); padding: 32px 0; color: var(--muted); font-size: .9rem; }
-    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
-    .contact-modal { display: none; position: fixed; inset: 0; z-index: 50; place-items: center; padding: 20px; background: rgba(3,9,16,.82); backdrop-filter: blur(12px); }
-    .contact-modal.show { display: grid; }
-    .modal-card { width: min(100%,560px); padding: 30px; background: var(--surface); border: 1px solid var(--line); border-radius: 24px; box-shadow: var(--shadow); }
-    .modal-top { display:flex; justify-content:space-between; align-items:center; gap:20px; }.modal-top h3 { margin:0; font-size:1.55rem; }
-    .close { border:0; background:transparent; color:var(--text); font-size:1.5rem; cursor:pointer; }
-    .form { display:grid; gap:14px; margin-top:22px; }.form input,.form textarea { width:100%; padding:14px 15px; color:var(--text); background:#091625; border:1px solid var(--line); border-radius:12px; outline:none; }.form input:focus,.form textarea:focus { border-color:var(--primary); }.form textarea { min-height:120px; resize:vertical; }
-    .success { display:none; color:var(--primary); margin-top:14px; }
-    @media (max-width: 900px) {
-      .links { display:none; position:absolute; top:74px; left:0; right:0; padding:22px; flex-direction:column; background:rgba(7,17,31,.97); border-bottom:1px solid var(--line); }.links.open { display:flex; }.menu { display:block; }
-      .nav-cta { display:none; }.hero { padding-top:70px; }.hero-grid,.about { grid-template-columns:1fr; }.visual { min-height:410px; }.grid-3 { grid-template-columns:repeat(2,1fr); }.cta { align-items:flex-start; flex-direction:column; }
-    }
-    @media (max-width: 620px) {
-      .container { width:min(calc(100% - 28px),var(--max)); }.hero { padding-bottom:55px; } section { padding:65px 0; }.grid-3 { grid-template-columns:1fr; }.hero-meta { gap:16px; flex-wrap:wrap; }.visual { min-height:360px; }.dashboard { inset:25px 0; transform:none; }.metric { grid-template-columns:1fr 1fr; }.mini-card { padding:14px; }.chart { height:135px; }.cta { padding:30px; }.footer-inner { align-items:flex-start; flex-direction:column; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Orkale, entreprise de services numériques : conseil IT, cloud, cybersécurité, développement, data et infogérance.">
+<title>Orkale | Turn your passion for glory</title>
+<style>
+:root{--brand:#0F7889;--ink:#172b30;--muted:#405257;--line:rgba(15,65,73,.17);--radius:22px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);line-height:1.6;background:linear-gradient(to bottom,#BFBFBF,#CFCFCF);min-height:100vh}a{text-decoration:none;color:inherit}button,input,textarea{font:inherit}.wrap{width:min(1160px,calc(100% - 40px));margin:auto}
+.nav{position:sticky;top:0;z-index:30;background:rgba(191,191,191,.72);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);border-bottom:1px solid var(--line)}.nav-inner{height:62px;display:flex;align-items:center;justify-content:space-between;gap:22px}.logo{display:flex;align-items:center;gap:11px;font-size:1.2rem;font-weight:850;letter-spacing:-.04em}.mark{width:34px;height:34px;border-radius:10px;background:var(--brand);position:relative;box-shadow:0 8px 22px rgba(15,120,137,.18)}.mark:after{content:"";position:absolute;inset:9px;border:2px solid white;border-radius:4px}.links{display:flex;gap:26px;align-items:center;font-size:.92rem;font-weight:600}.links a:hover{color:var(--brand)}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border:1px solid transparent;border-radius:13px;font-weight:750;cursor:pointer;transition:transform .2s,background .2s}.btn:hover{transform:translateY(-2px)}.primary{background:var(--brand);color:white}.primary:hover{background:#0b6473}.outline{border-color:rgba(15,120,137,.36);background:rgba(255,255,255,.5)}.nav-cta{min-height:38px;padding:0 16px;font-size:.87rem;border-radius:11px}.menu-toggle{display:none;border:0;background:none;font-size:1.6rem;color:var(--ink);cursor:pointer}
+.hero{position:relative;isolation:isolate;overflow:hidden;padding:105px 0 92px;background:radial-gradient(ellipse at 12% 18%,rgba(15,120,137,.40),rgba(15,120,137,.16) 25%,transparent 52%),radial-gradient(ellipse at 88% 28%,rgba(255,255,255,.82),rgba(255,255,255,.28) 30%,transparent 57%),radial-gradient(ellipse at 56% 94%,rgba(15,120,137,.24),transparent 48%),linear-gradient(160deg,#BFBFBF 0%,#CFCFCF 48%,#B8CBCD 100%)}.hero:before{content:"";position:absolute;z-index:-1;inset:-20%;opacity:.48;background-image:linear-gradient(rgba(15,120,137,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(15,120,137,.12) 1px,transparent 1px);background-size:64px 64px;transform:perspective(700px) rotateX(58deg) translateY(28%);transform-origin:center bottom;-webkit-mask-image:linear-gradient(to bottom,transparent 5%,#000 48%,transparent 92%);mask-image:linear-gradient(to bottom,transparent 5%,#000 48%,transparent 92%)}.hero:after{content:"";position:absolute;z-index:-1;width:42rem;height:42rem;right:-18rem;top:-19rem;border:1px solid rgba(15,120,137,.24);border-radius:50%;box-shadow:0 0 0 70px rgba(15,120,137,.035),0 0 0 140px rgba(15,120,137,.025)}.hero-grid{display:grid;grid-template-columns:1.12fr .88fr;align-items:center;gap:70px}.tag{display:inline-flex;align-items:center;gap:9px;padding:7px 12px;border-radius:99px;border:1px solid rgba(15,120,137,.3);background:rgba(255,255,255,.4);color:#075969;font-size:.78rem;letter-spacing:.09em;font-weight:800;text-transform:uppercase}.tag:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--brand)}h1{font-size:clamp(2.7rem,5.8vw,5rem);letter-spacing:-.065em;line-height:1.02;margin:25px 0}h1 .accent{color:var(--brand)}.lead{font-size:1.13rem;color:#344b50;max-width:600px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}.stats{display:flex;gap:27px;flex-wrap:wrap;margin-top:38px;color:var(--muted);font-size:.86rem}.stats strong{display:block;color:var(--ink);font-size:1.12rem}.visual{min-height:440px;position:relative}.halo{position:absolute;inset:16% 4%;border-radius:50%;background:rgba(15,120,137,.18);filter:blur(60px)}.dashboard{position:absolute;inset:30px 0 25px 12px;border-radius:27px;padding:23px;background:linear-gradient(145deg,rgba(250,250,250,.95),rgba(222,232,233,.95));border:1px solid rgba(15,120,137,.18);box-shadow:0 24px 60px rgba(20,50,55,.18);transform:perspective(1000px) rotateY(-7deg) rotateX(3deg)}.window{display:flex;justify-content:space-between;color:#536b70;font-size:.78rem}.dots{display:flex;gap:6px}.dots i{width:8px;height:8px;background:#9caeb1;border-radius:50%}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px}.metric{padding:17px;background:rgba(255,255,255,.6);border:1px solid var(--line);border-radius:16px}.metric span{font-size:.78rem;color:var(--muted)}.metric strong{display:block;font-size:1.4rem}.chart{display:flex;align-items:end;gap:9px;height:170px;padding:20px;margin-top:13px;background:rgba(255,255,255,.52);border:1px solid var(--line);border-radius:17px}.bar{flex:1;background:linear-gradient(to top,#0F7889,#65a8b2);border-radius:6px 6px 2px 2px}
+section.content{padding:88px 0}.section-heading{max-width:680px;margin-bottom:42px}.section-heading h2,.about h2{font-size:clamp(2rem,4vw,3.15rem);letter-spacing:-.045em;line-height:1.1;margin:15px 0}.section-heading p,.about p,.card p,.cta p{color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{padding:28px;border-radius:var(--radius);border:1px solid var(--line);background:rgba(255,255,255,.54);transition:transform .2s}.card:hover{transform:translateY(-4px);background:rgba(255,255,255,.72)}.icon{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:rgba(15,120,137,.13);color:var(--brand);font-size:1.45rem}.card h3{margin:20px 0 8px;font-size:1.13rem}.card p{margin:0;font-size:.94rem}.about{display:grid;grid-template-columns:.9fr 1.1fr;gap:68px;align-items:center}.about-panel{padding:35px;min-height:345px;border-radius:27px;background:linear-gradient(140deg,rgba(15,120,137,.18),rgba(255,255,255,.38));border:1px solid var(--line)}.about-panel .large{font-size:5rem;font-weight:900;letter-spacing:-.08em;color:var(--brand)}.checks{list-style:none;padding:0;display:grid;gap:14px}.checks li:before{content:"✓";color:var(--brand);font-weight:900;margin-right:12px}.cta{display:flex;align-items:center;justify-content:space-between;gap:30px;padding:52px;border-radius:28px;background:linear-gradient(120deg,rgba(15,120,137,.17),rgba(255,255,255,.45));border:1px solid rgba(15,120,137,.22)}.cta h2{font-size:clamp(1.8rem,4vw,2.8rem);letter-spacing:-.04em;margin:0}.cta p{margin:8px 0 0}footer{border-top:1px solid var(--line);padding:28px 0}.footer-row{display:flex;align-items:center;justify-content:space-between;gap:20px;color:var(--muted);font-size:.88rem}.footer-row .logo{color:var(--ink)}
+.modal{display:none;position:fixed;inset:0;z-index:60;place-items:center;padding:18px;background:rgba(20,37,41,.65);backdrop-filter:blur(9px)}.modal.open{display:grid}.dialog{width:min(100%,540px);padding:28px;border-radius:24px;background:#f5f7f7;box-shadow:0 30px 70px rgba(0,0,0,.2)}.dialog-head{display:flex;justify-content:space-between;align-items:center}.dialog h2{margin:0;font-size:1.5rem}.close{border:0;background:none;font-size:1.7rem;cursor:pointer}.form{display:grid;gap:13px;margin-top:22px}.form input,.form textarea{width:100%;padding:13px;border:1px solid #aabfc2;border-radius:10px;background:white;color:var(--ink)}.form textarea{min-height:110px;resize:vertical}.notice{font-size:.85rem;color:var(--muted);margin:8px 0 0}
+@media(max-width:900px){.links{display:none;position:absolute;top:62px;left:0;right:0;flex-direction:column;align-items:stretch;gap:15px;padding:22px;background:rgba(235,238,238,.96);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}.links.open{display:flex}.menu-toggle{display:block}.nav-cta{display:none}.hero-grid,.about{grid-template-columns:1fr}.visual{min-height:380px}.cards{grid-template-columns:repeat(2,1fr)}.cta{align-items:start;flex-direction:column}}
+@media(max-width:600px){.wrap{width:calc(100% - 28px)}.hero{padding:68px 0}.visual{min-height:340px}.dashboard{inset:20px 0;transform:none}.chart{height:130px}.metrics .metric{padding:12px}.cards{grid-template-columns:1fr}section.content{padding:64px 0}.cta{padding:28px}.footer-row{flex-direction:column;align-items:start}}
+</style>
 </head>
 <body>
-  <header class="nav">
-    <div class="container nav-inner">
-      <a class="brand" href="#accueil"><span class="brand-mark"></span>NovaTech</a>
-      <nav class="links" id="navLinks">
-        <a href="#services">Services</a><a href="#expertise">Expertise</a><a href="#apropos">À propos</a><a href="#contact">Contact</a>
-      </nav>
-      <a class="button button-primary nav-cta" href="#contact">Parlons de votre projet</a>
-      <button class="menu" id="menu" aria-label="Ouvrir le menu">☰</button>
-    </div>
-  </header>
-
-  <main>
-    <section class="hero" id="accueil">
-      <div class="container hero-grid">
-        <div>
-          <span class="eyebrow"><span class="dot"></span> Votre partenaire numérique</span>
-          <h1>Accélérez votre transformation <span class="gradient">digitale.</span></h1>
-          <p class="lead">Nous concevons des solutions numériques fiables, sécurisées et évolutives pour transformer vos enjeux métiers en résultats concrets.</p>
-          <div class="hero-actions"><a class="button button-primary" href="#contact">Démarrer un projet</a><a class="button button-ghost" href="#services">Découvrir nos expertises</a></div>
-          <div class="hero-meta"><div><strong>15+ ans</strong>d'expertise IT</div><div><strong>98 %</strong>de satisfaction</div><div><strong>24/7</strong>supervision</div></div>
-        </div>
-        <div class="visual" aria-hidden="true"><div class="glow"></div><div class="dashboard"><div class="window-bar"><div class="circles"><i></i><i></i><i></i></div><span>Performance digitale</span></div><div class="metric"><div class="mini-card"><span>Disponibilité</span><strong>99,9 %</strong></div><div class="mini-card"><span>Projets livrés</span><strong>120+</strong></div></div><div class="chart"><span class="bar" style="height:34%"></span><span class="bar" style="height:48%"></span><span class="bar" style="height:41%"></span><span class="bar" style="height:65%"></span><span class="bar" style="height:59%"></span><span class="bar" style="height:78%"></span><span class="bar" style="height:72%"></span><span class="bar" style="height:94%"></span></div></div></div>
-      </div>
-    </section>
-
-    <section id="services">
-      <div class="container"><div class="section-head"><span class="eyebrow">Nos services</span><h2>Une expertise complète, de la stratégie à l'exploitation.</h2><p>Un interlocuteur unique pour concevoir, déployer et maintenir votre système d'information.</p></div>
-      <div class="grid-3">
-        <article class="card"><div class="icon">⌘</div><h3>Conseil & stratégie IT</h3><p>Audit, schéma directeur, gouvernance et feuille de route alignée sur vos objectifs métiers.</p></article>
-        <article class="card"><div class="icon">◈</div><h3>Cloud & infrastructure</h3><p>Architecture cloud, migration, modernisation et optimisation de vos environnements.</p></article>
-        <article class="card"><div class="icon">⌁</div><h3>Développement sur mesure</h3><p>Applications web, mobiles et métiers performantes, maintenables et centrées utilisateur.</p></article>
-        <article class="card"><div class="icon">⛨</div><h3>Cybersécurité</h3><p>Analyse des risques, sécurisation des accès, protection des données et conformité.</p></article>
-        <article class="card"><div class="icon">◫</div><h3>Data & IA</h3><p>Valorisation de vos données, automatisation et tableaux de bord pour décider plus vite.</p></article>
-        <article class="card"><div class="icon">↻</div><h3>Infogérance</h3><p>Supervision, support utilisateurs et maintien en conditions opérationnelles 24/7.</p></article>
-      </div></div>
-    </section>
-
-    <section id="apropos"><div class="container about"><div class="about-card"><div class="big-number">100%</div><h3>Engagés à vos côtés</h3><p style="color:var(--muted)">Une équipe senior, accessible et orientée résultats, du cadrage jusqu'au run.</p></div><div><span class="eyebrow">Notre approche</span><div class="section-head" style="margin-bottom:0"><h2>La technologie n'a de valeur que si elle sert votre métier.</h2><p>Nous réunissons expertise technique et compréhension opérationnelle pour construire des solutions utiles, durables et mesurables.</p></div><ul class="check-list"><li><span class="check">✓</span><span>Des experts dédiés et un pilotage transparent</span></li><li><span class="check">✓</span><span>Des architectures sécurisées et évolutives</span></li><li><span class="check">✓</span><span>Des livraisons agiles, avec des résultats mesurables</span></li></ul></div></div></section>
-
-    <section id="contact"><div class="container"><div class="cta"><div><h2>Un projet numérique à concrétiser ?</h2><p>Échangeons sur vos enjeux et identifions les prochaines étapes.</p></div><button class="button button-primary" id="contactButton">Prendre rendez-vous</button></div></div></section>
-  </main>
-
-  <footer><div class="container footer-inner"><a class="brand" href="#accueil"><span class="brand-mark"></span>NovaTech</a><span>© <span id="year"></span> NovaTech. Tous droits réservés.</span><span>Paris · France</span></div></footer>
-
-  <div class="contact-modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-card"><div class="modal-top"><h3 id="modalTitle">Parlons de votre projet</h3><button class="close" id="close" aria-label="Fermer">×</button></div><form class="form" id="contactForm"><input type="text" placeholder="Votre nom" required><input type="email" placeholder="Votre email professionnel" required><input type="text" placeholder="Votre entreprise"><textarea placeholder="Décrivez brièvement votre besoin" required></textarea><button class="button button-primary" type="submit">Envoyer ma demande</button></form><p class="success" id="success">Merci ! Votre demande a bien été prise en compte.</p></div></div>
-
-  <script>
-    const menu=document.getElementById('menu'),links=document.getElementById('navLinks');
-    menu.addEventListener('click',()=>links.classList.toggle('open'));
-    links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>links.classList.remove('open')));
-    const modal=document.getElementById('modal');
-    document.getElementById('contactButton').addEventListener('click',()=>modal.classList.add('show'));
-    document.getElementById('close').addEventListener('click',()=>modal.classList.remove('show'));
-    modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('show')});
-    document.addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('show')});
-    document.getElementById('contactForm').addEventListener('submit',e=>{e.preventDefault();e.target.style.display='none';document.getElementById('success').style.display='block';});
-    document.getElementById('year').textContent=new Date().getFullYear();
-  </script>
-</body>
-</html>
+<header class="nav"><div class="wrap nav-inner"><a class="logo" href="#accueil"><span class="mark"></span>Orkale</a><nav class="links" id="links" aria-label="Navigation principale"><a href="#services">Services</a><a href="#expertise">Expertise</a><a href="#apropos">À propos</a><a href="#contact">Contact</a></nav><a class="btn primary nav-cta" href="#contact">Parlons de votre projet</a><button class="menu-toggle" id="menu" aria-label="Afficher le menu" aria-expanded="false">☰</button></div></header>
+<main><section class="hero" id="accueil"><div class="wrap hero-grid"><div><span class="tag">Votre partenaire numérique</span><h1>TURN YOUR PASSION <span class="accent">FOR GLORY.</span></h1><p class="lead">Nous concevons des solutions numériques fiables, sécurisées et évolutives pour transformer vos enjeux métiers en résultats concrets.</p><div class="actions"><a class="btn primary" href="#contact">Démarrer un projet</a><a class="btn outline" href="#services">Découvrir nos expertises</a></div><div class="stats"><div><strong>Conseil</strong>Stratégie IT</div><div><strong>Innovation</strong>Solutions sur mesure</div><div><strong>Fiabilité</strong>Accompagnement durable</div></div></div><div class="visual" aria-hidden="true"><div class="halo"></div><div class="dashboard"><div class="window"><span class="dots"><i></i><i></i><i></i></span><span>Performance digitale</span></div><div class="metrics"><div class="metric"><span>Cloud & infrastructure</span><strong>Optimisé</strong></div><div class="metric"><span>Cybersécurité</span><strong>Protégé</strong></div></div><div class="chart"><span class="bar" style="height:34%"></span><span class="bar" style="height:48%"></span><span class="bar" style="height:42%"></span><span class="bar" style="height:65%"></span><span class="bar" style="height:59%"></span><span class="bar" style="height:78%"></span><span class="bar" style="height:72%"></span><span class="bar" style="height:94%"></span></div></div></div></div></section>
+<section class="content" id="services"><div class="wrap"><div class="section-heading"><span class="tag">Nos services</span><h2>Une expertise complète, de la stratégie à l'exploitation.</h2><p>Un interlocuteur pour concevoir, déployer et maintenir votre système d'information.</p></div><div class="cards"><article class="card"><div class="icon">⌘</div><h3>Conseil & stratégie IT</h3><p>Audit, gouvernance et feuille de route alignée sur vos objectifs métiers.</p></article><article class="card"><div class="icon">◈</div><h3>Cloud & infrastructure</h3><p>Architecture cloud, migration, modernisation et optimisation des environnements.</p></article><article class="card"><div class="icon">⌁</div><h3>Développement sur mesure</h3><p>Applications web, mobiles et métiers performantes et maintenables.</p></article><article class="card"><div class="icon">⛨</div><h3>Cybersécurité</h3><p>Analyse des risques, sécurisation des accès et protection des données.</p></article><article class="card"><div class="icon">◫</div><h3>Data & IA</h3><p>Valorisation des données, automatisation et outils d'aide à la décision.</p></article><article class="card"><div class="icon">↻</div><h3>Infogérance</h3><p>Supervision, support et maintien en conditions opérationnelles.</p></article></div></div></section>
+<section class="content" id="expertise"><div class="wrap about"><div class="about-panel"><div class="large">IT</div><h3>La technologie au service de votre activité</h3><p>Une approche pragmatique, accessible et orientée résultats, du cadrage jusqu'à l'exploitation.</p></div><div id="apropos"><span class="tag">Notre approche</span><h2>Des solutions pensées pour vos enjeux métiers.</h2><p>Orkale associe compréhension opérationnelle et expertise technique pour bâtir des systèmes fiables et évolutifs.</p><ul class="checks"><li>Un accompagnement adapté à chaque projet</li><li>Des architectures sécurisées et pérennes</li><li>Une collaboration transparente et agile</li></ul></div></div></section>
+<section class="content" id="contact"><div class="wrap"><div class="cta"><div><h2>Un projet numérique à concrétiser ?</h2><p>Échangeons sur vos enjeux et identifions les prochaines étapes.</p></div><button class="btn primary" id="openContact">Prendre rendez-vous</button></div></div></section></main>
+<footer><div class="wrap footer-row"><a class="logo" href="#accueil"><span class="mark"></span>Orkale</a><span>© <span id="year"></span> Orkale. Tous droits réservés.</span><span>France</span></div></footer>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"><div class="dialog"><div class="dialog-head"><h2 id="dialogTitle">Parlons de votre projet</h2><button class="close" id="closeContact" aria-label="Fermer">×</button></div><form class="form" id="contactForm"><input type="text" name="name" placeholder="Votre nom" required><input type="email" name="email" placeholder="Votre email professionnel" required><input type="text" name="company" placeholder="Votre entreprise"><textarea name="message" placeholder="Décrivez brièvement votre besoin" required></textarea><button class="btn primary" type="submit">Préparer mon message</button></form><p class="notice">Le formulaire ouvrira votre logiciel de messagerie. Configurez l'adresse de contact dans le JavaScript avant publication.</p></div></div>
+<script>
+const menu=document.getElementById('menu'),links=document.getElementById('links');menu.addEventListener('click',()=>{const open=links.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));});links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');menu.setAttribute('aria-expanded','false')}));
+const modal=document.getElementById('modal');document.getElementById('openContact').addEventListener('click',()=>modal.classList.add('open'));document.getElementById('closeContact').addEventListener('click',()=>modal.classList.remove('open'));modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});document.addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('open')});
+const CONTACT_EMAIL='';document.getElementById('contactForm').addEventListener('submit',e=>{e.preventDefault();if(!CONTACT_EMAIL){alert('Adresse email de contact à configurer avant utilisation du formulaire.');return;}const data=new FormData(e.currentTarget);const subject=encodeURIComponent('Contact Orkale - '+(data.get('company')||'Nouveau projet'));const body=encodeURIComponent('Nom : '+data.get('name')+'\nEmail : '+data.get('email')+'\nEntreprise : '+data.get('company')+'\n\n'+data.get('message'));window.location.href='mailto:'+CONTACT_EMAIL+'?subject='+subject+'&body='+body;});document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body></html>
