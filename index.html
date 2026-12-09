@@ -588,28 +588,22 @@ document.getElementById('year').textContent=new Date().getFullYear();
 })();
 </script>
 <script>
-/* Défilement régulier du titre de l'onglet : fenêtre de longueur constante. */
+/* Titre défilant à cadence régulière, sans saut au retour en boucle. */
 (()=>{
  const originalTitle=document.title;
- const brand='Orkale | ';
- const message=originalTitle.startsWith(brand)?originalTitle.slice(brand.length):originalTitle;
- const width=32;
- const stream=message+'     •     ';
- const loop=stream.repeat(Math.ceil((width+stream.length)/stream.length)+1);
- const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
- let position=0, timer=null;
- function stop(){if(timer!==null){clearInterval(timer);timer=null;}document.title=originalTitle;}
- function start(){
-  stop();
-  if(document.hidden||reducedMotion.matches)return;
-  document.title=brand+loop.slice(position,position+width);
-  timer=setInterval(()=>{
-   position=(position+1)%stream.length;
-   document.title=brand+loop.slice(position,position+width);
-  },130);
- }
+ const prefix='Orkale | ';
+ const text=originalTitle.startsWith(prefix)?originalTitle.slice(prefix.length):originalTitle;
+ const separator='     ·     ';
+ const cycle=text+separator;
+ const windowSize=24;
+ const doubled=cycle.repeat(Math.ceil(windowSize/cycle.length)+2);
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+ let index=0, interval=null;
+ const tick=()=>{document.title=prefix+doubled.slice(index,index+windowSize);index=(index+1)%cycle.length;};
+ function stop(){if(interval!==null)clearInterval(interval);interval=null;document.title=originalTitle;}
+ function start(){stop();if(document.hidden||reduced.matches)return;tick();interval=setInterval(tick,95);}
  document.addEventListener('visibilitychange',start);
- reducedMotion.addEventListener?.('change',start);
+ reduced.addEventListener?.('change',start);
  window.addEventListener('pagehide',stop);
  start();
 })();
