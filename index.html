@@ -614,17 +614,18 @@ document.getElementById('year').textContent=new Date().getFullYear();
 })();
 </script>
 <script>
-/* Défilement doux du titre de l’onglet, avec la marque toujours visible. */
+/* Alternance lisible des expressions dans l’onglet. */
 (()=>{
  const originalTitle=document.title;
- const brand='Orkale | ';
- const message=originalTitle.startsWith(brand)?originalTitle.slice(brand.length):originalTitle;
- const ticker=message+'   •   ';
+ const titles=['Orkale | Conseil IT','Orkale | Architecture','Orkale | Partenaire de confiance'];
  const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
- let position=0,interval=null;
- function stop(){if(interval!==null){clearInterval(interval);interval=null;}document.title=originalTitle;}
- function start(){stop();if(document.hidden||reducedMotion.matches)return;
-  interval=setInterval(()=>{position=(position+1)%ticker.length;document.title=brand+ticker.slice(position)+ticker.slice(0,position);},300);
+ let index=0, timer=null;
+ function stop(){if(timer!==null){clearInterval(timer);timer=null;}document.title=originalTitle;}
+ function start(){
+  stop();
+  if(document.hidden||reducedMotion.matches)return;
+  document.title=titles[index];
+  timer=setInterval(()=>{index=(index+1)%titles.length;document.title=titles[index];},3000);
  }
  document.addEventListener('visibilitychange',start);
  reducedMotion.addEventListener?.('change',start);
