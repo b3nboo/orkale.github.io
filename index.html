@@ -585,4 +585,24 @@ document.getElementById('year').textContent=new Date().getFullYear();
  reduced.addEventListener?.('change',start);
  show(0);start();
 })();
-</script></body></html>
+</script>
+<script>
+/* Défilement doux du titre de l’onglet, avec la marque toujours visible. */
+(()=>{
+ const originalTitle=document.title;
+ const brand='Orkale | ';
+ const message=originalTitle.startsWith(brand)?originalTitle.slice(brand.length):originalTitle;
+ const ticker=message+'   •   ';
+ const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+ let position=0,interval=null;
+ function stop(){if(interval!==null){clearInterval(interval);interval=null;}document.title=originalTitle;}
+ function start(){stop();if(document.hidden||reducedMotion.matches)return;
+  interval=setInterval(()=>{position=(position+1)%ticker.length;document.title=brand+ticker.slice(position)+ticker.slice(0,position);},300);
+ }
+ document.addEventListener('visibilitychange',start);
+ reducedMotion.addEventListener?.('change',start);
+ window.addEventListener('pagehide',stop);
+ start();
+})();
+</script>
+</body></html>
